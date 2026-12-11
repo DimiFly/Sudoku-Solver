@@ -1,8 +1,5 @@
 import org.junit.jupiter.api.Test;
 
-import java.util.HashSet;
-import java.util.Set;
-
 import static org.junit.jupiter.api.Assertions.*;
 
 class SolverTest {
@@ -31,45 +28,16 @@ class SolverTest {
             {3, 4, 5, 2, 8, 6, 1, 7, 9}
     };
 
-    private static int[][] copy(int[][] grid) {
-        int[][] result = new int[grid.length][];
-        for (int i = 0; i < grid.length; i++) {
-            result[i] = grid[i].clone();
-        }
-        return result;
-    }
-
     private static Solver solver(int[][] grid) {
         int n = grid.length;
         return new Solver(grid, n, (int) Math.sqrt(n));
-    }
-
-    /** Checks that every row, column and box contains each number 1..n exactly once. */
-    private static void assertValidSolution(int[][] grid) {
-        int n = grid.length;
-        int box = (int) Math.sqrt(n);
-        for (int i = 0; i < n; i++) {
-            Set<Integer> row = new HashSet<>();
-            Set<Integer> col = new HashSet<>();
-            Set<Integer> square = new HashSet<>();
-            for (int j = 0; j < n; j++) {
-                row.add(grid[i][j]);
-                col.add(grid[j][i]);
-                square.add(grid[(i / box) * box + j / box][(i % box) * box + j % box]);
-            }
-            for (int num = 1; num <= n; num++) {
-                assertTrue(row.contains(num), "row " + i + " is missing " + num);
-                assertTrue(col.contains(num), "column " + i + " is missing " + num);
-                assertTrue(square.contains(num), "box " + i + " is missing " + num);
-            }
-        }
     }
 
     // --- solve() ---
 
     @Test
     void solvesKnownPuzzle() {
-        Solver solver = solver(copy(PUZZLE));
+        Solver solver = solver(SudokuAssertions.copy(PUZZLE));
 
         assertTrue(solver.solve());
         assertArrayEquals(SOLUTION, solver.getSudoku());
@@ -77,7 +45,7 @@ class SolverTest {
 
     @Test
     void solveKeepsGivenNumbers() {
-        Solver solver = solver(copy(PUZZLE));
+        Solver solver = solver(SudokuAssertions.copy(PUZZLE));
         solver.solve();
 
         for (int i = 0; i < 9; i++) {
@@ -94,12 +62,12 @@ class SolverTest {
         Solver solver = solver(new int[9][9]);
 
         assertTrue(solver.solve());
-        assertValidSolution(solver.getSudoku());
+        SudokuAssertions.assertValidSolution(solver.getSudoku());
     }
 
     @Test
     void alreadySolvedGridStaysUnchanged() {
-        Solver solver = solver(copy(SOLUTION));
+        Solver solver = solver(SudokuAssertions.copy(SOLUTION));
 
         assertTrue(solver.solve());
         assertArrayEquals(SOLUTION, solver.getSudoku());
@@ -107,7 +75,7 @@ class SolverTest {
 
     @Test
     void solveSucceedsWithSingleMissingCell() {
-        int[][] grid = copy(SOLUTION);
+        int[][] grid = SudokuAssertions.copy(SOLUTION);
         grid[4][4] = 0;
         Solver solver = solver(grid);
 
@@ -131,7 +99,7 @@ class SolverTest {
         int[][] grid = new int[9][9];
         grid[0] = new int[]{1, 2, 3, 4, 5, 6, 7, 8, 0};
         grid[4][8] = 9;
-        int[][] original = copy(grid);
+        int[][] original = SudokuAssertions.copy(grid);
         Solver solver = solver(grid);
 
         solver.solve();
@@ -150,7 +118,7 @@ class SolverTest {
         Solver solver = solver(grid);
 
         assertTrue(solver.solve());
-        assertValidSolution(solver.getSudoku());
+        SudokuAssertions.assertValidSolution(solver.getSudoku());
         assertEquals(1, solver.getSudoku()[0][0]);
         assertEquals(2, solver.getSudoku()[3][3]);
     }
@@ -159,7 +127,7 @@ class SolverTest {
 
     @Test
     void unUsedInRow() {
-        Solver solver = solver(copy(PUZZLE));
+        Solver solver = solver(SudokuAssertions.copy(PUZZLE));
 
         assertFalse(solver.unUsedInRow(0, 5));
         assertFalse(solver.unUsedInRow(0, 7));
@@ -168,7 +136,7 @@ class SolverTest {
 
     @Test
     void unUsedInCol() {
-        Solver solver = solver(copy(PUZZLE));
+        Solver solver = solver(SudokuAssertions.copy(PUZZLE));
 
         assertFalse(solver.unUsedInCol(0, 8));
         assertFalse(solver.unUsedInCol(0, 4));
@@ -177,7 +145,7 @@ class SolverTest {
 
     @Test
     void unUsedInBox() {
-        Solver solver = solver(copy(PUZZLE));
+        Solver solver = solver(SudokuAssertions.copy(PUZZLE));
 
         // top-left box contains 5 3 6 9 8
         assertFalse(solver.unUsedInBox(0, 0, 9));
@@ -189,7 +157,7 @@ class SolverTest {
 
     @Test
     void checkIfSafeCombinesRowColumnAndBox() {
-        Solver solver = solver(copy(PUZZLE));
+        Solver solver = solver(SudokuAssertions.copy(PUZZLE));
 
         assertTrue(solver.checkIfSafe(0, 2, 4));  // correct value for (0,2)
         assertFalse(solver.checkIfSafe(0, 2, 7)); // 7 already in row 0
