@@ -7,15 +7,19 @@
     <groupId>ch.kbw.am</groupId>
     <artifactId>Sudoku-Solver</artifactId>
     <version>1.0-SNAPSHOT</version>
+
+    <!-- JavaFX comes from the JDK itself: use a JDK that bundles it (e.g. Liberica Full 21). -->
+    <properties>
+        <maven.compiler.release>21</maven.compiler.release>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    </properties>
+
     <build>
         <plugins>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
-                <configuration>
-                    <source>8</source>
-                    <target>8</target>
-                </configuration>
+                <version>3.13.0</version>
             </plugin>
         </plugins>
     </build>
