@@ -5,12 +5,22 @@ import java.io.*;
 public class IO {
 
     /**
+     * Ordner "Sudokus" zurückgeben und erstellen, falls er noch nicht existiert
+     * @return
+     */
+    public static File sudokuDir() {
+        File dir = new File("Sudokus");
+        dir.mkdirs();
+        return dir;
+    }
+
+    /**
      * Das generierte Sudoku in eine temporäre Datei schreiben
      * @param sudoku
      */
     public void outputTempSudoku(int[][] sudoku) {
         try {
-            FileWriter fileWriter = new FileWriter("Sudokus/temp.sudoku");
+            FileWriter fileWriter = new FileWriter(new File(sudokuDir(), "temp.sudoku"));
             BufferedWriter bufferedWriter = new BufferedWriter(fileWriter);
             for (int i = 0; i < 9; i++) {
                 for (int j = 0; j < 9; j++) {
@@ -33,7 +43,7 @@ public class IO {
         int[][] sudoku = new int[9][9];
         int counter = 0;
         try {
-            FileReader fileReader = new FileReader("Sudokus/temp.sudoku");
+            FileReader fileReader = new FileReader(new File(sudokuDir(), "temp.sudoku"));
             BufferedReader bufferedReader = new BufferedReader(fileReader);
             while((line = bufferedReader.readLine()) != null) {
                 String[] sudokuLine= line.split(" ");

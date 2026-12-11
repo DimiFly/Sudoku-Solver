@@ -85,7 +85,7 @@ public class ViewController implements Initializable {
         FileChooser fc = new FileChooser();
         fc.setInitialFileName("NewSudoku");
         fc.setTitle("Save Sudoku");
-        fc.setInitialDirectory(new File("Sudokus/"));
+        fc.setInitialDirectory(IO.sudokuDir());
         fc.getExtensionFilters().addAll(
                 new FileChooser.ExtensionFilter("Sudoku Files (*.sudoku)", "*.sudoku"),
                 new FileChooser.ExtensionFilter("All Files (*.*)", "*.*"));
@@ -114,7 +114,7 @@ public class ViewController implements Initializable {
         Node node = (Node) e.getSource();
         FileChooser fileChooser = new FileChooser();
         fileChooser.setTitle("Load Sudoku");
-        fileChooser.setInitialDirectory(new File("Sudokus/"));
+        fileChooser.setInitialDirectory(IO.sudokuDir());
         fileChooser.getExtensionFilters().addAll(
                 new FileChooser.ExtensionFilter("Sudoku Files", "*.sudoku"),
                 new FileChooser.ExtensionFilter("All Files", "*.*"));
